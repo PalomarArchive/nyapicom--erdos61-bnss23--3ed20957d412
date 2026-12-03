@@ -1,0 +1,121 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The Erdős–Hajnal bound exp(c √(log n log log n)) for graphs without an induced subgraph (Erdős Problem 61)"
+  description: >-
+    A formal proof that for every graph H there is c > 0 such that, for all
+    large n, every graph on n vertices with no induced copy of H has a
+    clique or an independent set of size at least
+    exp(c √(log n · log log n)), stated as erdos_61.variants.bnss23 in
+    google-deepmind/formal-conjectures. The proof follows Bucić, Nguyen,
+    Scott and Seymour, ending with an elementary Turán-type bound.
+  authors:
+    - "nyapicom"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "nyapicom"
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C55", "05C69"]
+
+sources:
+  - title: "Induced subgraph density. I. A loglog step towards Erdős–Hajnal"
+    authors:
+      - "Matija Bucić"
+      - "Tung Nguyen"
+      - "Alex Scott"
+      - "Paul Seymour"
+    type: "article"
+    location: "arXiv:2301.10147 (v3)"
+    relationship: "formalizes"
+    note: >-
+      The theorem proved here is from this paper, and the proof follows its
+      Sections 2-5 (Theorem 2.4, Lemmas 4.1-4.3, Theorem 4.4, Lemma 5.1,
+      Theorem 5.2 with l(x) = log(1/x), and Section 5.3). Natural logarithms
+      are used throughout, maximal choices are replaced by inductions, and
+      floors and ceilings replace the reduction to 1/x an integer.
+    author_endorsement: "not-contacted"
+  - title: "Erdős Problem #61"
+    type: "web page"
+    location: "https://www.erdosproblems.com/61"
+    relationship: "background"
+  - title: "formal-conjectures: Erdős Problem 61 (erdos_61.variants.bnss23)"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/61.lean"
+    relationship: "background"
+    note: >-
+      Source of the formal statement. Its IsErdosHajnalLowerBound is
+      repeated verbatim in Challenge.lean.
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/nyapicom/erdos61-erdos-hajnal"
+    relationship: "builds-on"
+    note: >-
+      The weaker exp(c √log n) bound (erdos_61.variants.erha89), by the same
+      authors. Erdos61BNSS/InducedFree.lean is its lemma file, reused for
+      densities and the Turán-type bound.
+
+status:
+  scope: >-
+    The advertised statement is proved in full, as stated in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5 (claude-opus-5-5)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code CLI with the Aquifer MCP server (search over stored Lean
+        results, elaboration of files against Lean 4 v4.36.0 + Mathlib, final
+        compile and axiom audit); the proof was split into six sections each
+        filled by a subagent, reusing the lemmas of the earlier exp(c √log n)
+        proof.
+      cost:
+        wall_time: "about one working day (2026-12-03), plus packaging"
+        spend_usd: "subscription-based"
+        hardware: "local machine"
+      prompting_notes: >-
+        The agent chose the target statement by a fixed rule (the next
+        research-solved statement of formal-conjectures' Erdős problems with
+        no linked formal proof), planned the proof, wrote all Lean code and
+        checked it.
+  spend_usd: "subscription-based"
+  notes: >-
+    Produced while dogfooding Aquifer, a store of Lean-verified results for AI
+    provers. The lemmas were kept as reusable entries there; this repository
+    depends on Mathlib only.
+
+fidelity:
+  divergences: >-
+    None known in the statement, which matches formal-conjectures.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    The statement was checked against formal-conjectures in Lean: with the
+    definition of Challenge.lean copied next to formal-conjectures' Erdős 61
+    file, IsErdosHajnalLowerBound H f = Erdos61.IsErdosHajnalLowerBound H f
+    holds by rfl and the advertised statement is equivalent to
+    erdos_61.variants.bnss23 by Iff.rfl. No human mathematical review of the
+    proof has been done; Lean's kernel checks it.
+
+alignment:
+  namespace: "Erdos61BNSS"
+  statements:
+    - source: "Bucić–Nguyen–Scott–Seymour 2023 (graphs with no induced H have a homogeneous set of size exp(c_H √(log n log log n)))"
+      lean: "Erdos61BNSS.bnss23"
+      module: "Challenge"
+      status: "proved"
+      note: "Same statement as erdos_61.variants.bnss23 in formal-conjectures."
+
+acknowledgements: >-
+  Mathlib; google-deepmind/formal-conjectures for the statement;
+  PalomarTemplate for the repository layout and checks.
